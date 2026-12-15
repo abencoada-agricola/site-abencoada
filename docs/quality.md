@@ -1,24 +1,21 @@
 # Validação
 
-## Verificações
+## Vídeo do Google Flow — 15/12/2026
 
-- Sintaxe dos módulos e build de produção em Vite.
-- Formatação consistente com Prettier, verificada no workflow.
-- Desktop no Chrome e inspeção inicial no navegador integrado.
-- Celular em 390 × 844: layout, ausência de rolagem horizontal, Login e destino provisório.
-- Rolagem altera a posição da colheita, a faixa cortada e a carga; retorno reverte o estado.
-- O destino de Login não coleta credenciais.
-- As imagens possuem textos alternativos e os links externos usam `noopener noreferrer`.
-- Pausa, movimento reduzido, visibilidade da aba e saída da cena controlam a renderização.
-- Pausa, navegação por âncoras, menu móvel, abertura/fechamento de privacidade e ida/volta do Login verificados no Chrome.
-- Rolagem reversa verificada: a carga e o número de plantas cortadas diminuem ao retornar.
+- Vídeo fornecido pelo usuário: 1920 × 1080, H.264/yuv420p, 24 fps, 8 segundos. Cópia sem recompressão, com SHA-256 idêntico ao original.
+- pnpm check, pnpm build, pnpm format:check e git diff --check executados.
+- Chrome desktop: reprodução efetiva, readyState=4, dimensões decodificadas 1920 × 1080 e duração de 8 segundos confirmadas. Sem erros no console observado.
+- Pausa por Enter, retomada pelo botão e controle de posição pela rolagem verificados. Na rolagem reversa, o progresso retornou de 0,476 para 0,000.
+- Celular em 390 × 844: sem rolagem horizontal; enquadramento completo do vídeo. Menu aberto por Enter, âncora de Serviços e fechamento do menu ao navegar conferidos.
+- Login e retorno ao site conferidos; página provisória, sem campos de senha.
+- Movimento reduzido emulado: vídeo iniciou pausado, com aria-pressed=true. Emulação removida após o teste.
+- Conteúdo de Orindiúva mantido somente no endereço de contato e no link do mapa; ausente da abertura e dos metadados de apresentação.
+- Mídia local, reprodução sem áudio, suspensão fora da tela e com a aba oculta. Fontes e logos locais preservados.
 
 ## Limites
 
-Os modelos são ilustrações originais, não modelos industriais fotogramétricos. Fotografias reais aparecem separadamente com indicação de referência e autoria. Não houve teste em todos os aparelhos físicos; desempenho depende da GPU e de WebGL. O módulo Three.js é carregado separadamente e tem aproximadamente 145 kB gzip. O aviso de tamanho de chunk informa o peso da biblioteca 3D; não impede o build.
-
-O Login é somente uma página provisória. Não existe autenticação, backend, área de colaboradores nem integração com GMAIS.
+O vídeo é uma cena gerada com inteligência artificial pelo usuário no Google Flow e autorizada para publicação. Não comprova um modelo exato de equipamento, patrimônio ou registro da operação da Abençoada. A identificação no site informa o caráter ilustrativo. O arquivo original tem cerca de 11,8 MB; o carregamento depende da conexão. Não houve homologação em todos os aparelhos físicos.
 
 ## Publicação
 
-GitHub Actions compila `main` e publica `dist/` no Pages. A publicação só está concluída quando o workflow termina com sucesso e as páginas públicas respondem corretamente.
+Publicação autorizada expressamente pelo usuário em 15/12/2026. O GitHub Actions compila main e publica dist no GitHub Pages. A conclusão deve ser confirmada pelo workflow e pela verificação da página e do vídeo públicos. Arquivos de .local e .reference-config ficam fora do Git e da distribuição.

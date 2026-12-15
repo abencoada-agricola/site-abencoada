@@ -1,6 +1,6 @@
 # Abençoada Agrícolas
 
-Site institucional com visual escuro, superfícies de vidro e uma colheita 3D controlada pela rolagem.
+Site institucional com visual escuro, superfícies de vidro e um vídeo de colheita criado no Google Flow com reprodução e controle pela rolagem.
 
 - **Site:** https://abencoada-agricola.github.io/site-abencoada/
 - **Repositório:** https://github.com/abencoada-agricola/site-abencoada
@@ -22,19 +22,21 @@ pnpm preview
 
 ## Experiência
 
-A câmera acompanha uma colhedora e um caminhão. Rolar avança a máquina, corta a cana na faixa de trabalho e aumenta a carga. Rolar de volta restaura a sequência. Cabine, esteiras, rolos helicoidais, divisores, despontador, extrator, elevador, pneus, grades e tubulações têm geometria própria. O trator complementa a cena.
+A abertura utiliza o vídeo criado pelo usuário no Google Flow e fornecido para publicação. O arquivo original foi copiado sem recompressão: 1920 × 1080, 24 fps e 8 segundos. A cena é ilustrativa, gerada com inteligência artificial; não é apresentada como registro da frota ou da operação da Abençoada. Autoria e origem em [docs/assets.md](docs/assets.md).
 
-As máquinas são **modelos ilustrativos originais feitos em código**, inspirados em referências reais. Não são digitalizações fotogramétricas nem reproduções certificadas de modelos de fabricantes ou bens da empresa. Fotografias reais são utilizadas nas seções institucionais e na galeria, com créditos e licenças em [docs/assets.md](docs/assets.md).
+O vídeo toca sem áudio em loop. Durante a rolagem, a posição da página seleciona o trecho; ao parar de rolar, a reprodução contínua é retomada. A pausa congela o vídeo inclusive durante a rolagem. Movimento reduzido inicia com o vídeo parado e permite reprodução por ação explícita. A reprodução é suspensa fora da tela e com a aba oculta. O enquadramento móvel preserva o quadro completo.
 
-O botão de pausa suspende os efeitos contínuos. A posição da colheita segue a rolagem. Com movimento reduzido, a rolagem atualiza a cena diretamente, sem interpolação. Renderização suspensa fora da tela e com a aba oculta; vegetação usa instâncias e densidade menor no celular. Sem WebGL, uma ilustração em CSS mantém a apresentação.
+A cidade aparece somente no endereço de contato e no link do mapa. Os textos de serviços não limitam a atuação a Orindiúva nem declaram uma área atendida sem confirmação.
+
+O código geométrico anterior em src/machines.js foi preservado como estudo e não é carregado pela abertura. Fotografias reais permanecem nas seções institucionais e na galeria, com créditos próprios.
 
 ## Conteúdo e edição
 
 - `index.html`: informações da empresa, links, seções, galeria e privacidade.
 - `login.html`: página de destino provisória. Não coleta credenciais nem oferece autenticação.
 - `src/style.css`, `src/dark.css`, `src/fonts.css`: layout, visual e fontes locais.
-- `src/landscape.js`: terreno, lavoura, câmera e sincronização com a rolagem.
-- `src/machines.js`: modelos de colhedora, caminhão e trator.
+- `src/landscape.js`: reprodução, pausa e sincronização da filmagem com a rolagem.
+- `src/machines.js`: estudo geométrico anterior, fora da abertura atual.
 - `public/assets/`: logos originais, fontes e fotografias.
 
 Contatos e logos vieram da base privada `abencoada-agricola/config`, revisão `5c41c7355e0ceaab51fcd86f1282ecee1192bec7`. Somente os materiais institucionais necessários foram reutilizados. Não publicar a cópia local dessa base.
