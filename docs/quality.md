@@ -39,3 +39,11 @@ Passaram pnpm check, pnpm test (17 testes), pnpm format:check, pnpm build e git 
 Preview do build em desktop, 390 px e 320 px: sem rolagem horizontal, logo preservado, campos rotulados e desabilitados sem backend, biblioteca sem vazamento de conteúdo antes de validar o acesso, console sem erros observados. Não foram feitos login, envio de convite, recuperação, download ou teste de RLS no serviço hospedado: o projeto exclusivo ainda precisa ser criado e configurado. Essa pendência impede considerar o acesso ativo ou homologado em produção. Instruções em docs/area-privada/README.md.
 
 Também foi aberto um build local isolado com URL e chave pública fictícias, sem servidor real: validação de e-mail vazio, mostrar/ocultar senha, alternância para recuperação e retorno ao login funcionaram. Acesso direto a arquivos.html sem sessão redirecionou ao login. Esses testes de interface não enviaram credenciais, convites ou e-mails e não substituem a homologação dos fluxos reais.
+
+## Conexão do Supabase exclusivo — 15/12/2026
+
+Projeto site-abencoada, referência pqrnjjyfrtnjdudnazxp, região sa-east-1, confirmado no painel antes de qualquer escrita. Banco sem as tabelas do site e sem usuários no início. Migration aplicada via SQL Editor com sucesso; GitHub Actions recebeu somente URL e chave publishable como variáveis públicas. Nenhuma chave secreta foi copiada ao projeto.
+
+Teste transacional no PostgreSQL hospedado passou: isolamento entre dois leitores, rascunho oculto, ausência de acesso para conta sem participação ou desativada, impedimento de upload e de alteração de papel, bucket privado e metadados indisponíveis para anon. Os registros temporários ficaram dentro de uma transação encerrada com rollback. Verificação HTTP com chave pública: tabelas retornaram 401/42501 sem usuário; listagem do armazenamento retornou zero objetos. Tentativa de cadastro na API retornou signup_disabled.
+
+Preview conectado ao serviço real recusou credenciais fictícias com mensagem genérica, limpou o campo de senha e redirecionou arquivos.html ao login quando não havia sessão. pnpm check, pnpm test (17 testes) e pnpm build passaram com a configuração pública real. Login válido, convite, recuperação e download autenticado continuam pendentes até concluir o SMTP e a primeira conta; os testes de banco não substituem esses fluxos.

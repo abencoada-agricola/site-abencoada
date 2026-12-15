@@ -50,4 +50,4 @@ Veja [a direção visual e as fontes](docs/design.md) e [a validação e os limi
 
 ## Área privada
 
-Implementação e instruções de ativação em [docs/area-privada/README.md](docs/area-privada/README.md). O projeto Supabase exclusivo ainda precisa ser provisionado e homologado. Sem configuração, o formulário fica desabilitado. Chaves secretas, senhas e documentos privados não vão para o GitHub. `pnpm test` executa os testes de permissões em PostgreSQL.
+Implementação e instruções de ativação em [docs/area-privada/README.md](docs/area-privada/README.md). O projeto exclusivo site-abencoada foi provisionado em São Paulo e conectado ao site. Estrutura, RLS e bloqueio de cadastro público foram verificados. A liberação do primeiro acesso e a homologação de convite/recuperação dependem da configuração do SMTP. Sem configuração pública válida, o formulário fica desabilitado. Chaves secretas, senhas e documentos privados não vão para o GitHub. `pnpm test` executa os testes de permissões em PostgreSQL.
