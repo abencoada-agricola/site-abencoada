@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.reference-config/
+.local/
+test-results/
+*.log
+.env*
