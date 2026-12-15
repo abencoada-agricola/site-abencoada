@@ -3,12 +3,15 @@
 ## Verificações
 
 - Sintaxe dos módulos e build de produção em Vite.
+- Formatação consistente com Prettier, verificada no workflow.
 - Desktop no Chrome e inspeção inicial no navegador integrado.
 - Celular em 390 × 844: layout, ausência de rolagem horizontal, Login e destino provisório.
 - Rolagem altera a posição da colheita, a faixa cortada e a carga; retorno reverte o estado.
 - O destino de Login não coleta credenciais.
 - As imagens possuem textos alternativos e os links externos usam `noopener noreferrer`.
 - Pausa, movimento reduzido, visibilidade da aba e saída da cena controlam a renderização.
+- Pausa, navegação por âncoras, menu móvel, abertura/fechamento de privacidade e ida/volta do Login verificados no Chrome.
+- Rolagem reversa verificada: a carga e o número de plantas cortadas diminuem ao retornar.
 
 ## Limites
 

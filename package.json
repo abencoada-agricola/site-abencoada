@@ -3,16 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.25.0",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "check": "node --check src/main.js && node --check src/landscape.js && node --check src/machines.js && node --check src/login.js"
+    "check": "node --check src/main.js && node --check src/landscape.js && node --check src/machines.js && node --check src/login.js",
+    "format": "prettier --write index.html login.html src vite.config.js package.json .github/workflows",
+    "format:check": "prettier --check index.html login.html src vite.config.js package.json .github/workflows"
   },
   "dependencies": {
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "prettier": "3.10.3",
     "vite": "^8.4.3"
   }
 }

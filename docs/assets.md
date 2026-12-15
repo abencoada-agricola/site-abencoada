@@ -4,6 +4,8 @@
 
 `public/assets/logo-abencoada.png` e `Logo.png`: originais fornecidos pela Abençoada por meio da base privada `abencoada-agricola/config`. Cores e proporções preservadas. A marca pertence à empresa.
 
+`logo-site.png` e `favicon.png`: cópias menores para o site, com proporções e cores preservadas. Os originais continuam no repositório.
+
 ## Fotografias reais
 
 São referências ilustrativas e não fotos da frota ou da operação da Abençoada.

@@ -1,2 +1,2 @@
-import './style.css';
-import './dark.css';
+import "./style.css";
+import "./dark.css";
