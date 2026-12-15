@@ -3,16 +3,12 @@ export function createLandscape(container, button, reducedMotion) {
   const section = document.querySelector(".harvest-experience");
   const video = container.querySelector("video");
   const copy = document.querySelector(".hero-copy");
-  const bar = document.querySelector("#harvest-progress");
-  const text = document.querySelector("#harvest-stage-text");
-  const index = document.querySelector(".story-index");
   let paused = reducedMotion.matches;
   let visible = true;
   let frame = 0;
   let resumeTimer = 0;
   let pendingSeek = null;
   let scrubbing = false;
-  let lastStage = -1;
   const clamp = (n) => Math.max(0, Math.min(1, n));
   function updateButton() {
     button.setAttribute("aria-pressed", String(paused));
@@ -55,17 +51,6 @@ export function createLandscape(container, button, reducedMotion) {
     copy.style.transform = reducedMotion.matches
       ? "none"
       : "translateY(" + -progress * 50 + "px)";
-    bar.style.width = Math.round(progress * 100) + "%";
-    const stage = progress < 0.28 ? 0 : progress < 0.7 ? 1 : 2;
-    if (stage !== lastStage) {
-      text.textContent = [
-        "Do plantio à colheita.",
-        "A máquina segue a linha da cana.",
-        "Colhedora e transbordo trabalham juntos.",
-      ][stage];
-      index.textContent = ["01 — 03", "02 — 03", "03 — 03"][stage];
-      lastStage = stage;
-    }
     container.dataset.progress = progress.toFixed(3);
     if (seek && !paused && visible && Number.isFinite(video.duration)) {
       scrubbing = true;

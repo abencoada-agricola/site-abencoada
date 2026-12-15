@@ -28,7 +28,7 @@ O vídeo toca sem áudio em loop. Durante a rolagem, a posição da página sele
 
 A cidade aparece somente no endereço de contato e no link do mapa. Os textos de serviços não limitam a atuação a Orindiúva nem declaram uma área atendida sem confirmação.
 
-O código geométrico anterior em src/machines.js foi preservado como estudo e não é carregado pela abertura. Fotografias reais permanecem nas seções institucionais e na galeria, com créditos próprios.
+O código geométrico anterior em src/machines.js foi preservado como estudo e não é carregado pela abertura. Uma fotografia de referência permanece na seção institucional; autoria e licença estão documentadas em `docs/assets.md`.
 
 ## Conteúdo e edição
 

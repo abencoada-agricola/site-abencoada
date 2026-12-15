@@ -29,7 +29,7 @@ As referências técnicas informaram o processo. O projeto não importa suas bas
 
 ## Vídeo do Google Flow aprovado para publicação
 
-Em 15/12/2026, o usuário forneceu o vídeo criado no Google Flow e pediu sua inclusão e publicação no GitHub. A abertura usa essa cena em Full HD, preservada sem recompressão. A mídia anterior de baixa definição e os recortes em camadas foram substituídos. A identificação informa cena ilustrativa gerada com IA; não atribuir a criação a uma filmagem real nem comprovar modelos exatos da frota. Manter os controles de pausa, rolagem e movimento reduzido.
+Em 15/12/2026, o usuário forneceu o vídeo criado no Google Flow e pediu sua inclusão e publicação no GitHub. A abertura usa essa cena em Full HD, preservada sem recompressão. A mídia anterior de baixa definição e os recortes em camadas foram substituídos. A origem está documentada em docs/assets.md; não atribuir a criação a uma filmagem real nem comprovar modelos exatos da frota. Manter os controles de pausa, rolagem e movimento reduzido.
 
 Orindiúva foi removida da abertura, da legenda, do rodapé de apresentação, dos metadados e do texto institucional. A cidade permanece somente no endereço de contato e no mapa. Não inventar outras localidades ou abrangência territorial.
 
@@ -38,3 +38,9 @@ Orindiúva foi removida da abertura, da legenda, do rodapé de apresentação, d
 Revisão de 15/12/2026: usar a fonte nativa com `-apple-system`, `BlinkMacSystemFont` e `Segoe UI`, com DM Sans local como alternativa. Não redistribuir arquivos da SF nem importar fontes externas. Títulos com peso 700–750, corpo em 18 px, texto dos botões principais em 18 px no desktop e 15 px no celular. Legendas, créditos, navegação e contatos também ampliados.
 
 Botões têm elevação curta, brilho de passagem única, resposta de pressão e foco visível por teclado. Links de texto recebem sublinhado animado. Não usar pulsação contínua. Movimento reduzido remove deslocamento, brilho e transições; áreas dos controles têm no mínimo 44 px. Regras compartilhadas pela página inicial e pelo Login provisório em `src/interface.css`.
+
+## Refinamento de interação e simplificação
+
+Revisão de 15/12/2026 orientada pela skill apple-design de https://github.com/emilkowalski/skills: dimensionamento óptico da fonte, resposta curta dos botões, navegação por transformação do sublinhado e alternativas sólidas ao vidro para preferências de contraste e transparência. A referência orienta a implementação; não adiciona dependências.
+
+Por solicitação do usuário, retirados os textos sobrepostos ao vídeo, contador de etapas, progresso visual, aviso do rodapé, galeria com duas fotos de referência, legenda da foto institucional, dois parágrafos da seção A empresa e seu link para Instagram. Mantidos o vídeo, a sincronização com rolagem, o controle de pausa e reprodução, o título e a foto institucional. Origem e licenças continuam em docs/assets.md.

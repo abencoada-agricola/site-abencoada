@@ -23,7 +23,7 @@ Fontes:
 - https://commons.wikimedia.org/wiki/File:Colheita_mecanizada_da_cana_de_a%C3%A7ucar_-_Mechanized_harvesting_of_sugarcane_-_panoramio.jpg
 - Licença da terceira imagem: https://creativecommons.org/licenses/by-sa/3.0/
 
-Créditos aparecem junto às imagens. Não há alegação de parceria ou endosso de fabricantes, autores ou órgãos públicos.
+A fotografia institucional mantém a autoria e a licença registradas neste documento. A galeria com as outras duas imagens foi retirada da página por solicitação do usuário. Não há alegação de parceria ou endosso de fabricantes, autores ou órgãos públicos.
 
 ## Estudo anterior de modelagem 3D (fora da abertura atual)
 
@@ -49,5 +49,5 @@ Three.js e Vite: MIT. Versões e integridades fixadas em `pnpm-lock.yaml`. Os di
 - Uso no projeto autorizado pelo usuário. Não foi atribuída uma licença aberta ou uma licença de terceiros ao vídeo. As condições da plataforma de origem continuam aplicáveis.
 - Vídeo preservado sem recompressão, recorte, alteração de cores ou remoção de elementos. 1920 × 1080, H.264/yuv420p, 24 fps, duração de 8 segundos. O arquivo conserva seu áudio original, mas o site o reproduz sempre sem som.
 - SHA-256 do original e da cópia publicada: 9470140ed66e406a428f6b580d57c162c5e5a547a2fe348191dbf8f7d3c254b3.
-- Capa JPEG extraída aos 0,5 segundo do vídeo. A identificação visível informa Google Flow e cena ilustrativa gerada com inteligência artificial.
+- Capa JPEG extraída aos 0,5 segundo do vídeo. A origem permanece registrada neste documento; as identificações visíveis foram removidas por solicitação do usuário.
 - A filmagem anterior de Filo gèn’ e os estudos de imagens geradas foram retirados dos assets públicos e preservados somente na pasta local ignorada pelo Git. Seus créditos não são associados ao vídeo atual.
