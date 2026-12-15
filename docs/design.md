@@ -2,7 +2,7 @@
 
 ## Produto
 
-Site institucional para apresentar a Abençoada Agrícolas, sua atividade de plantio e colheita de cana-de-açúcar e seus canais de contato. O botão Login abre uma página provisória que será desenvolvida em outra etapa.
+Site institucional para apresentar a Abençoada Agrícolas, sua atividade de plantio e colheita de cana-de-açúcar e seus canais de contato. O botão Login abre a área privada por convite. A autenticação e os arquivos usam um Supabase exclusivo, conforme o novo escopo aprovado em 15/12/2026.
 
 ## Direção aprovada na conversa
 
@@ -48,3 +48,7 @@ Por solicitação do usuário, retirados os textos sobrepostos ao vídeo, contad
 Em 15/12/2026, a seção de serviços foi removida integralmente por solicitação do usuário. O item Serviços saiu do menu, e o botão principal passou a ser Fale conosco, com destino à seção de contato, evitando links para uma seção inexistente.
 
 Em 15/12/2026, removidos os textos A EMPRESA, o título Abençoada Agrícolas da seção institucional e o rótulo FÉ QUE NOS MOVE, conforme solicitado. A foto foi centralizada sem coluna vazia; a frase institucional permanece.
+
+## Área privada por convite
+
+Escopo autorizado em 15/12/2026: substituir o Login provisório por entrada com e-mail e senha, recuperação, convite e biblioteca privada para arquivos, futuros relatórios e análises. Interface escura com verde e dourado vegetal, logo original, campos rotulados e resposta sem vermelho. Layout em duas colunas no desktop e uma no celular; página de arquivos com busca, categoria, lista e estado vazio. Não apresentar arquivos ou indicadores fictícios. A proteção real fica em Auth e RLS no backend exclusivo; não basta esconder a página. Configuração e limites em docs/area-privada/README.md.

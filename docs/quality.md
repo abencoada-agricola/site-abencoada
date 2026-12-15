@@ -31,3 +31,11 @@ Após retirar a galeria, legendas e textos indicados pelo usuário: pnpm check, 
 Remoção da seção de serviços em 15/12/2026: pnpm check, pnpm build, pnpm format:check e git diff --check passaram. Conferidos o novo destino Fale conosco por Enter, menu móvel por teclado, ausência de âncoras internas quebradas e de rolagem horizontal em 390 px. Retorno ao início manteve progresso 0.000.
 
 Retirada dos títulos institucionais em 15/12/2026: pnpm check, pnpm build, pnpm format:check e git diff --check passaram. Foto centralizada verificada visualmente em desktop e 390 px, sem coluna vazia ou rolagem horizontal. Removida a referência aria-labelledby ao título excluído; seção mantém nome acessível e âncora sobre.
+
+## Área privada por convite — implementação de 15/12/2026
+
+Passaram pnpm check, pnpm test (17 testes), pnpm format:check, pnpm build e git diff --check. Os testes aplicam a migration real em PostgreSQL via PGlite com representação mínima das tabelas internas de Auth/Storage: anon sem acesso, leitor isolado por arquivo, rascunhos ocultos, conta sem participação bloqueada, impossibilidade de elevar papel, criar liberações ou escrever objetos, e revogação de participação/liberação com efeito imediato. Nomes de download também são verificados. O build rejeitou configuração com chave secreta fictícia e compilou o cliente habilitado com configuração pública não funcional de teste, em pasta local ignorada.
+
+Preview do build em desktop, 390 px e 320 px: sem rolagem horizontal, logo preservado, campos rotulados e desabilitados sem backend, biblioteca sem vazamento de conteúdo antes de validar o acesso, console sem erros observados. Não foram feitos login, envio de convite, recuperação, download ou teste de RLS no serviço hospedado: o projeto exclusivo ainda precisa ser criado e configurado. Essa pendência impede considerar o acesso ativo ou homologado em produção. Instruções em docs/area-privada/README.md.
+
+Também foi aberto um build local isolado com URL e chave pública fictícias, sem servidor real: validação de e-mail vazio, mostrar/ocultar senha, alternância para recuperação e retorno ao login funcionaram. Acesso direto a arquivos.html sem sessão redirecionou ao login. Esses testes de interface não enviaram credenciais, convites ou e-mails e não substituem a homologação dos fluxos reais.

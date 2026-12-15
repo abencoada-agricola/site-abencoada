@@ -51,3 +51,7 @@ Three.js e Vite: MIT. Versões e integridades fixadas em `pnpm-lock.yaml`. Os di
 - SHA-256 do original e da cópia publicada: 9470140ed66e406a428f6b580d57c162c5e5a547a2fe348191dbf8f7d3c254b3.
 - Capa JPEG extraída aos 0,5 segundo do vídeo. A origem permanece registrada neste documento; as identificações visíveis foram removidas por solicitação do usuário.
 - A filmagem anterior de Filo gèn’ e os estudos de imagens geradas foram retirados dos assets públicos e preservados somente na pasta local ignorada pelo Git. Seus créditos não são associados ao vídeo atual.
+
+## Área privada
+
+SDK oficial @supabase/supabase-js 2.120.0, licença MIT, empacotado localmente pelo Vite. PGlite 0.6.3, licença Apache-2.0, é usado somente nos testes de PostgreSQL e não é enviado ao navegador. Os novos ícones de cadeado, escudo, pasta e documento são SVGs originais simples criados no projeto. Nenhuma nova fotografia ou fonte foi adicionada.
