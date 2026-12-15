@@ -1,5 +1,6 @@
 import "./style.css";
 import "./dark.css";
+import "./interface.css";
 
 const menu = document.querySelector(".menu-button");
 const nav = document.querySelector("#navigation");

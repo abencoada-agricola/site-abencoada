@@ -8,7 +8,7 @@ Site institucional para apresentar a Abençoada Agrícolas, sua atividade de pla
 
 Fundo escuro, vidro com blur, uma colheita com máquina e transporte acompanhada pela rolagem, imagens reais de referência e bom nível de detalhes. Verde profundo, branco e dourado vegetal são escolhas deste projeto, não uma paleta oficial presumida. Vermelho é proibido. Não usar emojis.
 
-Tipografia DM Sans / Manrope, margens generosas, superfícies translúcidas e linhas discretas. Logo original fornecido pela empresa. A mídia de referência não apresenta dados de produção nem comprova equipamentos da empresa.
+Tipografia nativa de interface, com aparência próxima à SF da Apple, margens generosas, superfícies translúcidas e linhas discretas. Logo original fornecido pela empresa. A mídia de referência não apresenta dados de produção nem comprova equipamentos da empresa.
 
 Estudo inicial de 15/12/2026, substituído na abertura: colhedora orientada pela John Deere CH570 e trator pela família 7J, presentes nas referências de equipamentos disponíveis. Carenagens, esteiras, cabine, rodados e implemento são geometria original. O transbordo é genérico: marca, capacidade e configuração exata do implemento não foram confirmadas. Não apresentar a cena como reprodução exata de uma unidade. Ícones SVG de plantio, colheita e acesso com traços arredondados; links e botões sem setas decorativas. Enquadramento móvel mantém o conjunto visível.
 
@@ -32,3 +32,9 @@ As referências técnicas informaram o processo. O projeto não importa suas bas
 Em 15/12/2026, o usuário forneceu o vídeo criado no Google Flow e pediu sua inclusão e publicação no GitHub. A abertura usa essa cena em Full HD, preservada sem recompressão. A mídia anterior de baixa definição e os recortes em camadas foram substituídos. A identificação informa cena ilustrativa gerada com IA; não atribuir a criação a uma filmagem real nem comprovar modelos exatos da frota. Manter os controles de pausa, rolagem e movimento reduzido.
 
 Orindiúva foi removida da abertura, da legenda, do rodapé de apresentação, dos metadados e do texto institucional. A cidade permanece somente no endereço de contato e no mapa. Não inventar outras localidades ou abrangência territorial.
+
+## Tipografia e botões
+
+Revisão de 15/12/2026: usar a fonte nativa com `-apple-system`, `BlinkMacSystemFont` e `Segoe UI`, com DM Sans local como alternativa. Não redistribuir arquivos da SF nem importar fontes externas. Títulos com peso 700–750, corpo em 18 px, texto dos botões principais em 18 px no desktop e 15 px no celular. Legendas, créditos, navegação e contatos também ampliados.
+
+Botões têm elevação curta, brilho de passagem única, resposta de pressão e foco visível por teclado. Links de texto recebem sublinhado animado. Não usar pulsação contínua. Movimento reduzido remove deslocamento, brilho e transições; áreas dos controles têm no mínimo 44 px. Regras compartilhadas pela página inicial e pelo Login provisório em `src/interface.css`.

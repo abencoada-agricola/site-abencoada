@@ -19,3 +19,7 @@ O vídeo é uma cena gerada com inteligência artificial pelo usuário no Google
 ## Publicação
 
 Publicação autorizada expressamente pelo usuário em 15/12/2026. O GitHub Actions compila main e publica dist no GitHub Pages. A conclusão deve ser confirmada pelo workflow e pela verificação da página e do vídeo públicos. Arquivos de .local e .reference-config ficam fora do Git e da distribuição.
+
+## Tipografia e animações — 15/12/2026
+
+Chrome desktop: títulos com peso 750 e cerca de 100 px na abertura; corpo em 18 px. No botão principal, conferidos elevação de 3 px, sombra e passagem do brilho no hover. Celulares em 390 × 844 e 320 × 740: sem rolagem horizontal ou textos ultrapassando os próprios blocos; Login e retorno ao site conferidos. Menu aberto por Enter e âncora de Serviços acionada por teclado. Rolagem reversa retornou de 0,476 a 0,000. Movimento reduzido conferido com duração de transição 0s e brilho oculto; emulação removida após o teste. Sem erros no console observado.

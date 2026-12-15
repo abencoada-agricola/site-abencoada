@@ -35,6 +35,8 @@ Revisão de 15/12/2026: anatomia da colhedora consultada na [CH570 oficial](http
 
 DM Sans e Manrope hospedadas localmente, sob SIL Open Font License. Licenças preservadas em `public/assets/fonts/*-LICENSE.txt`. Origem: https://github.com/google/fonts.
 
+A interface prioriza fontes do sistema disponíveis no aparelho (`-apple-system`, `BlinkMacSystemFont`, `Segoe UI`) e mantém DM Sans local como alternativa. Não foi distribuído arquivo da fonte SF da Apple nem acrescentada chamada a serviço externo de fontes.
+
 ## Bibliotecas
 
 Three.js e Vite: MIT. Versões e integridades fixadas em `pnpm-lock.yaml`. Os direitos sobre a marca e as fotos não são alterados pelas licenças das bibliotecas.
