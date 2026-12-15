@@ -46,3 +46,5 @@ Revisão de 15/12/2026 orientada pela skill apple-design de https://github.com/e
 Por solicitação do usuário, retirados os textos sobrepostos ao vídeo, contador de etapas, progresso visual, aviso do rodapé, galeria com duas fotos de referência, legenda da foto institucional, dois parágrafos da seção A empresa e seu link para Instagram. Mantidos o vídeo, a sincronização com rolagem, o controle de pausa e reprodução, o título e a foto institucional. Origem e licenças continuam em docs/assets.md.
 
 Em 15/12/2026, a seção de serviços foi removida integralmente por solicitação do usuário. O item Serviços saiu do menu, e o botão principal passou a ser Fale conosco, com destino à seção de contato, evitando links para uma seção inexistente.
+
+Em 15/12/2026, removidos os textos A EMPRESA, o título Abençoada Agrícolas da seção institucional e o rótulo FÉ QUE NOS MOVE, conforme solicitado. A foto foi centralizada sem coluna vazia; a frase institucional permanece.

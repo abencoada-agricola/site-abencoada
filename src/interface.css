@@ -11,6 +11,14 @@ body {
   font-weight: 500;
   line-height: 1.65;
 }
+.about.photo-only {
+  display: block;
+}
+.about.photo-only .photo-art {
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+}
 h1,
 h2,
 h3 {
