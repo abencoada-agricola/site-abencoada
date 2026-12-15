@@ -32,7 +32,7 @@ O código geométrico anterior em src/machines.js foi preservado como estudo e n
 
 ## Conteúdo e edição
 
-- `index.html`: informações da empresa, links, seções, galeria e privacidade.
+- `index.html`: informações da empresa, links, contato e privacidade.
 - `login.html`: página de destino provisória. Não coleta credenciais nem oferece autenticação.
 - `src/style.css`, `src/dark.css`, `src/fonts.css`: layout, visual e fontes locais.
 - `src/interface.css`: tipografia de sistema com pesos mais fortes, tamanhos ampliados e animações dos botões, com alternativa sem movimento.

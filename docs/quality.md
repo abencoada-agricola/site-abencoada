@@ -27,3 +27,5 @@ Chrome desktop: títulos com peso 750 e cerca de 100 px na abertura; corpo em 18
 ## Simplificação e interação — 15/12/2026
 
 Após retirar a galeria, legendas e textos indicados pelo usuário: pnpm check, pnpm build, pnpm format:check e git diff --check passaram. Verificação visual em desktop e 390 px, sem rolagem horizontal; menu aberto e link Serviços ativado por Enter; botão do vídeo alternou pausa/reprodução; retorno ao início restaurou o progresso de rolagem de 1.000 para 0.000. Emulação de movimento reduzido pausou o vídeo e maior contraste removeu o blur e tornou o cabeçalho sólido. Console sem erros durante essas interações.
+
+Remoção da seção de serviços em 15/12/2026: pnpm check, pnpm build, pnpm format:check e git diff --check passaram. Conferidos o novo destino Fale conosco por Enter, menu móvel por teclado, ausência de âncoras internas quebradas e de rolagem horizontal em 390 px. Retorno ao início manteve progresso 0.000.

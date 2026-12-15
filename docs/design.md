@@ -44,3 +44,5 @@ Botões têm elevação curta, brilho de passagem única, resposta de pressão e
 Revisão de 15/12/2026 orientada pela skill apple-design de https://github.com/emilkowalski/skills: dimensionamento óptico da fonte, resposta curta dos botões, navegação por transformação do sublinhado e alternativas sólidas ao vidro para preferências de contraste e transparência. A referência orienta a implementação; não adiciona dependências.
 
 Por solicitação do usuário, retirados os textos sobrepostos ao vídeo, contador de etapas, progresso visual, aviso do rodapé, galeria com duas fotos de referência, legenda da foto institucional, dois parágrafos da seção A empresa e seu link para Instagram. Mantidos o vídeo, a sincronização com rolagem, o controle de pausa e reprodução, o título e a foto institucional. Origem e licenças continuam em docs/assets.md.
+
+Em 15/12/2026, a seção de serviços foi removida integralmente por solicitação do usuário. O item Serviços saiu do menu, e o botão principal passou a ser Fale conosco, com destino à seção de contato, evitando links para uma seção inexistente.
