@@ -226,7 +226,7 @@ async function initialize() {
       return;
     }
     userId = user.id;
-    account.textContent = member.display_name || user.email;
+    account.textContent = member.display_name || "Usuário";
     account.hidden = false;
     logout.hidden = false;
     workspace.hidden = false;

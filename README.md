@@ -33,7 +33,7 @@ O código geométrico anterior em src/machines.js foi preservado como estudo e n
 ## Conteúdo e edição
 
 - `index.html`: informações da empresa, links, contato e privacidade.
-- `login.html`: login por e-mail, recuperação e definição de senha, com Supabase Auth exclusivo do site.
+- `login.html`: login por usuário e senha, com Supabase Auth exclusivo do site.
 - `arquivos.html`: biblioteca privada de arquivos; conteúdo consultado somente após validar o usuário e sua participação ativa.
 - `src/style.css`, `src/dark.css`, `src/fonts.css`: layout, visual e fontes locais.
 - `src/interface.css`: tipografia de sistema com pesos mais fortes, tamanhos ampliados e animações dos botões, com alternativa sem movimento.
@@ -50,4 +50,4 @@ Veja [a direção visual e as fontes](docs/design.md) e [a validação e os limi
 
 ## Área privada
 
-Implementação e instruções de ativação em [docs/area-privada/README.md](docs/area-privada/README.md). O projeto exclusivo site-abencoada foi provisionado em São Paulo e conectado ao site. Estrutura, RLS e bloqueio de cadastro público foram verificados. O primeiro administrador foi criado e teve login, biblioteca e logout validados no site publicado. Convites e recuperação por e-mail ainda dependem da configuração do SMTP. Sem configuração pública válida, o formulário fica desabilitado. Chaves secretas, senhas e documentos privados não vão para o GitHub. `pnpm test` executa os testes de permissões em PostgreSQL.
+Implementação e instruções de ativação em [docs/area-privada/README.md](docs/area-privada/README.md). O projeto exclusivo site-abencoada foi provisionado em São Paulo e conectado ao site. Estrutura, RLS e bloqueio de cadastro público foram verificados. O primeiro administrador foi criado e teve login, biblioteca e logout validados no site publicado. A entrada foi adaptada para usuário e senha, com contas criadas pelo administrador. SMTP não é necessário para esse fluxo. Sem configuração pública válida, o formulário fica desabilitado. Chaves secretas, senhas e documentos privados não vão para o GitHub. `pnpm test` executa os testes de permissões em PostgreSQL.

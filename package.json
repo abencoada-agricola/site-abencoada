@@ -8,7 +8,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "check": "node --check src/main.js && node --check src/landscape.js && node --check src/machines.js && node --check src/login.js && node --check src/auth.js && node --check src/portal.js && node --check src/file-utils.js",
+    "check": "node --check src/main.js && node --check src/landscape.js && node --check src/machines.js && node --check src/login.js && node --check src/auth.js && node --check src/portal.js && node --check src/file-utils.js && node --check src/login-identifier.js",
     "format": "prettier --write index.html login.html arquivos.html src vite.config.js package.json .github/workflows",
     "format:check": "prettier --check index.html login.html arquivos.html src vite.config.js package.json .github/workflows",
     "test": "node --test tests/*.test.mjs"

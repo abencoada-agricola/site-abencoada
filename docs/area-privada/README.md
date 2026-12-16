@@ -1,99 +1,69 @@
-# Área privada do site
+# Área privada por usuário e senha
 
-Acesso por convite, com e-mail e senha no Supabase Auth. Projeto exclusivo do site: não reutilizar o Supabase do aplicativo, o GMAIS ou a base privada de configuração.
+O acesso é feito por nome de usuário e senha. O Supabase Auth exclusivo do site continua responsável pelas credenciais e pela sessão. O GitHub hospeda somente a interface pública; arquivos e permissões ficam no backend.
 
-## Estado da entrega
+## Estado atual
 
-Interface e integração implementadas. Projeto exclusivo site-abencoada criado em São Paulo e conectado ao build. A migration foi aplicada no projeto pqrnjjyfrtnjdudnazxp. Cadastro público e entrada anônima desativados; mínimo de senha de 12 caracteres e troca segura de senha habilitados. URLs de retorno configuradas somente para o login publicado e sua recuperação. O primeiro administrador foi criado diretamente pelo titular no painel e sua participação foi ativada. Login, listagem vazia, filtro e logout foram validados no site publicado em 16/12/2026. SMTP Locaweb, convites e recuperação por e-mail ainda precisam ser concluídos e homologados. Sem as duas variáveis públicas, os campos do login permanecem desabilitados e arquivos privados não são consultados. Não há usuários ou documentos de demonstração no site.
+Projeto exclusivo `site-abencoada`, referência `pqrnjjyfrtnjdudnazxp`, em São Paulo. Estrutura e RLS aplicadas e verificadas no PostgreSQL hospedado. O primeiro administrador com identidade de e-mail foi validado em produção antes da mudança para usuário.
 
-## O que foi construído
+Em 16/12/2026, o usuário pediu entrada por `abencoada`, uma senha específica e interface centralizada, sem títulos ou apresentação. O frontend foi adaptado e verificado localmente. A nova identidade precisa ser criada no painel pelo titular, com sua própria senha, para liberar as permissões e validar a entrada. O usuário autorizou publicar o novo formulário em 16/12/2026 mesmo com essa ativação pendente. A senha não é registrada no Git. O mínimo foi alterado para 11 caracteres após aprovação expressa do usuário.
 
-- `login.html`: entrada, recuperação de acesso e definição de senha após convite/recuperação.
-- `arquivos.html`: biblioteca com busca, categorias, paginação, download e saída da sessão.
-- `src/auth.js`: cliente oficial Supabase, validação do usuário no servidor e verificação de participação ativa.
-- `supabase/migrations/202612150001_private_files.sql`: membros, metadados, permissões individuais e bucket privado.
-- `tests/access.test.mjs`: executa a migration em PostgreSQL via PGlite e verifica isolamento, revogação e impedimento de escrita/elevação de permissões. As tabelas internas de Auth/Storage são representadas de forma mínima neste teste; ele não substitui a homologação no Supabase hospedado.
+## Identidade técnica
 
-## Modelo de acesso
+`src/login-identifier.js` aceita usuários de 3 a 64 caracteres: letras ASCII, números, ponto, hífen e sublinhado, iniciando com letra ou número. O valor é normalizado para minúsculas. E-mails e outros caracteres são rejeitados.
 
-A conta no Auth, sozinha, não dá acesso. É necessária uma linha ativa em `site_members`. `reader` vê somente arquivos publicados com liberação em `site_file_grants`. `admin` vê todos os arquivos publicados. Nem mesmo o administrador pode alterar membros ou subir arquivos pela API do navegador; a administração inicial é feita pelo painel Supabase por um operador autorizado.
+Para compatibilidade com o Supabase Auth, o nome é associado internamente a `<usuario>@login.abencoadaagricola.com.br`. Esse endereço é um identificador técnico, sem dependência de caixa postal. Na tela, o usuário informa somente seu nome de usuário. Exemplo: `abencoada` corresponde a `abencoada@login.abencoadaagricola.com.br`.
 
-`site_files` mantém apenas os metadados. O arquivo está no bucket privado `site-files`, protegido por RLS que consulta a mesma permissão. Não há URLs públicas ou arquivos privados no GitHub. Retirar uma liberação ou desativar um membro bloqueia novas consultas e downloads, inclusive com um JWT ainda não expirado. Downloads já realizados não podem ser recolhidos.
+A conta técnica deve ser criada por operador autorizado no painel Auth → Users → Add user → Create new user, com confirmação administrativa e sem envio de e-mail. O titular define a senha diretamente no painel. Não habilitar cadastro público ou acesso anônimo.
 
-Senhas são tratadas pelo Supabase Auth, não por uma tabela de senhas do site. Não há cadastro público na interface. O cadastro público e a entrada anônima também devem ser desativados no serviço.
+## Permissões
 
-A sessão usa `sessionStorage`, sem opção de lembrar neste computador, em vez de persistência em `localStorage`. Esse armazenamento continua acessível ao JavaScript da origem e não oferece a proteção de cookies HttpOnly. A interface adota CSP nas páginas privadas, texto de metadados inserido com `textContent`, SDK empacotado localmente e remoção de credenciais da URL após o retorno de autenticação. Não adicionar scripts de publicidade ou terceiros à área privada. Dados de sessão nunca devem ser registrados em logs.
+Uma conta do Auth, sozinha, não dá acesso à biblioteca. É necessária uma participação ativa em `site_members`. O UUID deve corresponder exatamente ao usuário criado no Auth.
 
-## Configuração do projeto exclusivo
+- `reader`: lê somente arquivos publicados com liberação em `site_file_grants`.
+- `admin`: lê todos os arquivos publicados.
+- Nenhum usuário da interface, inclusive admin, pode alterar membros, promover papéis ou subir arquivos pela API do navegador. A administração inicial é feita pelo painel Supabase.
 
-1. Criar projeto `site-abencoada` no Supabase, preferindo São Paulo se disponível no plano. O titular define e guarda a senha do banco fora do Git. Não contratar um plano pago sem autorização.
-2. Manter Data API habilitada; não conceder acesso automático a novas tabelas. Ativar RLS automática para novas tabelas, se a opção estiver disponível.
-3. Executar uma única vez `supabase/migrations/202612150001_private_files.sql` no SQL Editor do projeto novo. Confirmar o nome do projeto antes de executar.
-4. Auth: desativar **Allow new users to sign up**, Anonymous Sign-Ins e provedores sociais que não serão usados. Manter e-mail/senha habilitados e mínimo de 12 caracteres no servidor. Manter limites de tentativas do serviço; ativar proteção contra senhas vazadas se o plano oferecer. Recomenda-se MFA na conta dos operadores do painel.
-5. Configurar Site URL como `https://abencoada-agricola.github.io/site-abencoada/login.html`. Allow list de redirects: esse mesmo endereço e `https://abencoada-agricola.github.io/site-abencoada/login.html?mode=recovery`. Para teste local, adicionar somente a URL exata de login na porta usada; retirar após homologar.
-6. Configurar SMTP de domínio autorizado e testar a entrega. O envio padrão do Supabase é restrito e não deve ser tratado como e-mail de produção para convidados externos. Não colocar senha SMTP no Git ou em variáveis `VITE_`.
-7. Para permitir abrir os links em outro dispositivo, usar nos templates de e-mail os links abaixo, substituindo somente o texto visível. Os placeholders são do Supabase:
+`site_files` mantém os metadados. O conteúdo fica no bucket privado `site-files`. A RLS do armazenamento consulta a mesma autorização dos metadados. Desativar o membro ou retirar uma liberação bloqueia novas leituras mesmo com JWT ainda válido. Downloads já feitos não podem ser recolhidos.
 
-Convite:
+## Sessão e interface
 
-```html
-<a href="{{ .SiteURL }}?token_hash={{ .TokenHash }}&amp;type=invite">Definir minha senha</a>
-```
+`login.html` apresenta Usuário, Senha, Mostrar e Entrar em um cartão centralizado. A senha é transmitida ao Supabase Auth por HTTPS e não é mantida pelo código após a tentativa. A sessão usa `sessionStorage`, sem opção de lembrar o acesso. Esse armazenamento é acessível ao JavaScript da origem; não equivale a cookies HttpOnly.
 
-Recuperação:
+As páginas privadas usam CSP, SDK empacotado localmente e metadados inseridos por `textContent`. Não adicionar publicidade ou scripts externos. O shell de `arquivos.html` é público, mas não contém dados privados; a proteção real está na API e na RLS. Sair limpa a interface e encerra a sessão. Acesso direto sem sessão volta ao login.
 
-```html
-<a href="{{ .SiteURL }}?token_hash={{ .TokenHash }}&amp;type=recovery">Definir nova senha</a>
-```
+A biblioteca oferece busca, categoria, paginação e download autenticado. Não há relatórios ou análises fictícios. O nome mostrado vem de `site_members.display_name`; sem nome cadastrado, aparece Usuário, sem exibir o identificador interno.
 
-A página também trata o retorno padrão por fragmento de convite/recuperação e o fluxo PKCE de recuperação. Links têm validade e uso único definidos pelo serviço. Não reutilizar links de teste ou incluir tokens em prints, logs ou chamados.
+## Configuração pública do build
 
-8. Em Settings → API Keys, usar somente a chave **publishable**. Em Settings → Data API, obter a URL do projeto. Criar as variáveis de repositório no GitHub Actions:
+Variáveis do repositório GitHub Actions:
 
 ```text
 VITE_SUPABASE_URL=https://REFERENCIA_DO_PROJETO.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-Esses dois valores são públicos por definição e vão para o bundle; a segurança depende de RLS. Nunca fornecer `service_role`, chave `sb_secret_`, senha do banco ou token pessoal do Supabase ao frontend. Para desenvolvimento, usar `.env.local`, ignorado pelo Git.
+As duas são públicas e entram no bundle. A segurança depende das permissões do servidor. O build rejeita chaves secretas nessa configuração. Nunca usar `service_role`, `sb_secret_`, senha do banco ou token pessoal no frontend. Desenvolvimento usa `.env.local`, ignorado pelo Git.
 
-9. Rodar os testes e o build, publicar e executar a homologação abaixo. Não informar que o login está ativo antes de concluir esses passos.
+A migration inicial é `supabase/migrations/202612150001_private_files.sql`, já aplicada no projeto exclusivo. Não a executar novamente ou em outro projeto.
 
-## Convidar e liberar usuários
+## Publicar arquivos
 
-No projeto exclusivo, Auth → Users → Invite user. Usar o e-mail confirmado pelo responsável. Não enviar convites reais ou e-mails de teste sem autorização. O usuário define sua própria senha pelo convite; o operador não precisa conhecer a senha.
+1. Enviar o documento pelo painel Storage ao bucket privado `site-files`, com caminho único.
+2. Criar metadados em `site_files`: título, descrição opcional, categoria (`documento`, `relatorio`, `analise`), nome original, caminho exato e tamanho real em bytes. Limite inicial de 25 MiB, também aplicado no bucket.
+3. Cadastrar os pares `file_id` e `user_id` autorizados em `site_file_grants`. Admin não precisa de liberação individual.
+4. Marcar `published=true` quando estiver pronto. Rascunhos ficam ocultos. Para retirar do portal, marcar `published=false`.
 
-Antes de o convidado abrir o link, cadastrar sua participação no Table Editor de `site_members`: `user_id` deve ser exatamente o UUID gerado no Auth, `role=reader`, `active=true` e nome opcional. Promover a `admin` somente quando autorizado. Não usar metadados editáveis pelo usuário para decidir permissões.
+Download usa endpoint autenticado e blob local, sem URL pública. O arquivo não é inserido como HTML na página.
 
-Desativar `site_members.active` para bloquear arquivos imediatamente; também banir a conta/revogar sessões em Auth ao retirar definitivamente o acesso. Uma conta excluída remove sua participação e liberações por cascade.
+## Senhas e e-mails
 
-## Disponibilizar um arquivo
+O mínimo atual é de 11 caracteres, aprovado pelo usuário. A interface não oferece cadastro ou recuperação por e-mail. A redefinição é administrativa e o titular deve concluir a definição da credencial diretamente no fluxo autorizado. Não solicitar ou publicar senhas em documentação, logs ou prints.
 
-1. Enviar o documento pelo painel Storage ao bucket privado `site-files`. Usar caminho único, por exemplo UUID/nome-do-arquivo.pdf. Não sobrescrever um objeto que pertença a outro registro.
-2. Criar linha em `site_files`, com título, descrição opcional, categoria (`documento`, `relatorio` ou `analise`), nome original, caminho idêntico ao objeto e tamanho real em bytes. O limite inicial é 25 MiB, aplicado também no bucket.
-3. Cadastrar em `site_file_grants` os pares `file_id`/`user_id` autorizados. `admin` não precisa de liberação individual.
-4. Marcar `published=true` quando o arquivo estiver pronto. Rascunhos ficam ocultos.
-5. Para retirar do portal, marcar `published=false`. Para excluir definitivamente, usar procedimento administrativo próprio; exclusão não faz parte da interface entregue.
+SMTP da Locaweb não é requisito para o login por usuário. A configuração preparada anteriormente não foi concluída; envio de convites e recuperação por e-mail não devem ser apresentados como funcionais. O suporte a links administrativos de definição de senha permanece no código, mas não cria um botão de recuperação por e-mail na entrada.
 
-O download usa endpoint autenticado e salva um blob local, sem criar links públicos ou inserir HTML de documentos na página. O conteúdo do arquivo é responsabilidade de quem o disponibiliza.
+## Verificação
 
-## Homologação antes de liberar uso
+`pnpm check`, `pnpm test`, `pnpm format:check` e `pnpm build`. Os testes aplicam a migration em PostgreSQL via PGlite; tabelas internas de Auth/Storage são representadas de forma mínima, portanto a verificação hospedada também é necessária.
 
-- Dois leitores com arquivos diferentes: cada um vê e baixa apenas o seu. Tentar caminho do outro e API direta deve falhar.
-- Sem login, sem participação ativa, com participação desativada e com sessão expirada: arquivos e metadados inacessíveis.
-- Convite: definir senha, sair e entrar com a senha criada. Repetir o link deve falhar.
-- Recuperação: testar com entrega real de e-mail, incluindo outro dispositivo; link inválido/expirado e senha recusada pelo servidor.
-- Tentativa de cadastro pela API bloqueada; usuário não consegue promover papel, criar permissões ou subir objetos.
-- Busca, filtro, paginação, download, logout, retorno pelo histórico e acesso direto a `arquivos.html`.
-- Celular, teclado, foco, estado vazio, erros de conexão e preferências de movimento/contraste.
-
-Sem configuração/credenciais do projeto exclusivo, esses fluxos hospedados ficam pendentes. O shell HTML de `arquivos.html` é público por ser hospedado em Pages; nenhum documento ou dado de usuário vem embutido nele. A proteção real está no servidor.
-
-## Referências
-
-- https://supabase.com/docs/guides/auth/passwords
-- https://supabase.com/docs/guides/auth/password-security
-- https://supabase.com/docs/guides/auth/auth-email-templates
-- https://supabase.com/docs/guides/auth/sessions
-- https://supabase.com/docs/guides/storage/security/access-control
-- https://supabase.com/docs/guides/auth/auth-smtp
+Isolamento entre leitores, rascunhos, conta sem participação, membro desativado, impedimento de escrita e de promoção foram verificados no PostgreSQL hospedado. A conta por e-mail anterior teve login, logout, filtro e bloqueio sem sessão validados. O novo usuário deve repetir entrada/saída/bloqueio antes da publicação. Download e paginação com arquivos reais ainda dependem de haver conteúdo cadastrado.

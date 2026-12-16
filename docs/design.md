@@ -52,3 +52,7 @@ Em 15/12/2026, removidos os textos A EMPRESA, o título Abençoada Agrícolas da
 ## Área privada por convite
 
 Escopo autorizado em 15/12/2026: substituir o Login provisório por entrada com e-mail e senha, recuperação, convite e biblioteca privada para arquivos, futuros relatórios e análises. Interface escura com verde e dourado vegetal, logo original, campos rotulados e resposta sem vermelho. Layout em duas colunas no desktop e uma no celular; página de arquivos com busca, categoria, lista e estado vazio. Não apresentar arquivos ou indicadores fictícios. A proteção real fica em Auth e RLS no backend exclusivo; não basta esconder a página. Configuração e limites em docs/area-privada/README.md.
+
+Em 16/12/2026, removido o bloco lateral de apresentação do login e a frase de introdução do formulário. O cartão de entrada usa uma coluna, largura máxima de 510 px e centralização no espaço entre cabeçalho e rodapé. Descrições de orientação aparecem somente na recuperação e na definição de senha.
+
+Ainda em 16/12/2026, o usuário pediu acesso por nome de usuário e senha e retirou BEM-VINDO, o título da entrada e a mensagem de solicitação de convite. O cartão padrão apresenta apenas os campos Usuário e Senha, controle Mostrar e botão Entrar. Sem bloco lateral ou recuperação por e-mail na interface. Usuários são normalizados e associados a identificadores técnicos internos do Auth; permissões e arquivos continuam protegidos no servidor. Mínimo de 11 caracteres aprovado expressamente pelo usuário; a senha escolhida não é registrada no repositório.

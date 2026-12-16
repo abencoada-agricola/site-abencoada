@@ -53,3 +53,9 @@ Preview conectado ao serviço real recusou credenciais fictícias com mensagem g
 Conta criada pelo titular no Supabase e confirmada no painel. A participação foi ativada como admin somente para a conta autorizada, com verificação conjunta do UUID, e-mail e confirmação do Auth. Nenhuma senha foi alterada pelo agente ou gravada em arquivos do projeto.
 
 No site publicado: login válido abriu arquivos.html com o nome do administrador; lista vazia retornou sem erro; filtro Relatórios mostrou Nenhum arquivo encontrado; Sair encerrou a sessão; acesso direto posterior a arquivos.html retornou ao login; nova entrada funcionou. Layout autenticado verificado em 390 px, sem rolagem horizontal. A área privada ficou aberta como resultado. Não há arquivos cadastrados, portanto download autenticado e paginação com conteúdo ainda não foram homologados. Convites e recuperação por e-mail continuam pendentes de SMTP Locaweb.
+
+## Login simplificado por usuário — 16/12/2026
+
+Removidos o bloco lateral, o título, BEM-VINDO, o texto de apresentação do formulário e o aviso de convite. Cartão centralizado em uma coluna de até 510 px. Preview verificado no desktop e em 390 px, sem rolagem horizontal. O envio vazio mostrou Informe um usuário válido.
+
+Entrada adaptada para usuário com identificador técnico interno no Supabase. E-mails não são aceitos no campo. Removido o botão de recuperação por e-mail. Passaram pnpm check, pnpm test (19 testes), pnpm build, pnpm format:check e git diff --check. Mínimo de senha de 11 caracteres aprovado pelo usuário e salvo no Supabase. A nova conta abencoada ficou preparada no painel para o titular definir a senha; login válido e liberação de administrador desse novo usuário estão pendentes. Publicação das alterações do frontend autorizada em 16/12/2026. A ativação da conta e o teste de entrada do novo usuário continuam pendentes.
