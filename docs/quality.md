@@ -47,3 +47,9 @@ Projeto site-abencoada, referência pqrnjjyfrtnjdudnazxp, região sa-east-1, con
 Teste transacional no PostgreSQL hospedado passou: isolamento entre dois leitores, rascunho oculto, ausência de acesso para conta sem participação ou desativada, impedimento de upload e de alteração de papel, bucket privado e metadados indisponíveis para anon. Os registros temporários ficaram dentro de uma transação encerrada com rollback. Verificação HTTP com chave pública: tabelas retornaram 401/42501 sem usuário; listagem do armazenamento retornou zero objetos. Tentativa de cadastro na API retornou signup_disabled.
 
 Preview conectado ao serviço real recusou credenciais fictícias com mensagem genérica, limpou o campo de senha e redirecionou arquivos.html ao login quando não havia sessão. pnpm check, pnpm test (17 testes) e pnpm build passaram com a configuração pública real. Login válido, convite, recuperação e download autenticado continuam pendentes até concluir o SMTP e a primeira conta; os testes de banco não substituem esses fluxos.
+
+## Primeiro acesso do administrador — 16/12/2026
+
+Conta criada pelo titular no Supabase e confirmada no painel. A participação foi ativada como admin somente para a conta autorizada, com verificação conjunta do UUID, e-mail e confirmação do Auth. Nenhuma senha foi alterada pelo agente ou gravada em arquivos do projeto.
+
+No site publicado: login válido abriu arquivos.html com o nome do administrador; lista vazia retornou sem erro; filtro Relatórios mostrou Nenhum arquivo encontrado; Sair encerrou a sessão; acesso direto posterior a arquivos.html retornou ao login; nova entrada funcionou. Layout autenticado verificado em 390 px, sem rolagem horizontal. A área privada ficou aberta como resultado. Não há arquivos cadastrados, portanto download autenticado e paginação com conteúdo ainda não foram homologados. Convites e recuperação por e-mail continuam pendentes de SMTP Locaweb.

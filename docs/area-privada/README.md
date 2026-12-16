@@ -4,7 +4,7 @@ Acesso por convite, com e-mail e senha no Supabase Auth. Projeto exclusivo do si
 
 ## Estado da entrega
 
-Interface e integração implementadas. Projeto exclusivo site-abencoada criado em São Paulo e conectado ao build. A migration foi aplicada no projeto pqrnjjyfrtnjdudnazxp. Cadastro público e entrada anônima desativados; mínimo de senha de 12 caracteres e troca segura de senha habilitados. URLs de retorno configuradas somente para o login publicado e sua recuperação. O SMTP Locaweb e o primeiro convite ainda precisam ser concluídos e homologados. Sem as duas variáveis públicas, os campos do login permanecem desabilitados e arquivos privados não são consultados. Não há usuários ou documentos de demonstração no site.
+Interface e integração implementadas. Projeto exclusivo site-abencoada criado em São Paulo e conectado ao build. A migration foi aplicada no projeto pqrnjjyfrtnjdudnazxp. Cadastro público e entrada anônima desativados; mínimo de senha de 12 caracteres e troca segura de senha habilitados. URLs de retorno configuradas somente para o login publicado e sua recuperação. O primeiro administrador foi criado diretamente pelo titular no painel e sua participação foi ativada. Login, listagem vazia, filtro e logout foram validados no site publicado em 16/12/2026. SMTP Locaweb, convites e recuperação por e-mail ainda precisam ser concluídos e homologados. Sem as duas variáveis públicas, os campos do login permanecem desabilitados e arquivos privados não são consultados. Não há usuários ou documentos de demonstração no site.
 
 ## O que foi construído
 
