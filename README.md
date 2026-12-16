@@ -24,7 +24,7 @@ pnpm preview
 
 A abertura utiliza o vídeo criado pelo usuário no Google Flow e fornecido para publicação. O arquivo original foi copiado sem recompressão: 1920 × 1080, 24 fps e 8 segundos. A cena é ilustrativa, gerada com inteligência artificial; não é apresentada como registro da frota ou da operação da Abençoada. Autoria e origem em [docs/assets.md](docs/assets.md).
 
-O vídeo toca sem áudio em loop. Durante a rolagem, a posição da página seleciona o trecho; ao parar de rolar, a reprodução contínua é retomada. A pausa congela o vídeo inclusive durante a rolagem. Movimento reduzido inicia com o vídeo parado e permite reprodução por ação explícita. A reprodução é suspensa fora da tela e com a aba oculta. O enquadramento móvel preserva o quadro completo.
+O vídeo avança conforme a rolagem e volta ao trecho correspondente ao subir a página. Ao parar de rolar, o quadro permanece no lugar, sem reprodução automática ou retorno ao início. A pausa congela o vídeo inclusive durante a rolagem; ao reativar, ele acompanha a posição atual da página. Movimento reduzido inicia com a animação desativada e permite ativação explícita. As atualizações são suspensas fora da tela e com a aba oculta. O enquadramento móvel preserva o quadro completo.
 
 A cidade aparece somente no endereço de contato e no link do mapa. Os textos de serviços não limitam a atuação a Orindiúva nem declaram uma área atendida sem confirmação.
 

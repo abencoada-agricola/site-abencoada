@@ -1,5 +1,11 @@
 # Validação
 
+## Leitura e vídeo pela rolagem — 16/12/2026
+
+Vídeo controlado exclusivamente pela posição da página, sem reprodução automática após soltar a rolagem. Chrome desktop: progresso 0,333 selecionou 2,651 s e permaneceu nesse quadro; pausa por Enter manteve o quadro ao rolar para 0,620; reativação selecionou 4,937 s. Retorno ao início levou a 0,000 e ao primeiro quadro; final do percurso selecionou 7,958 s sem repetir o início. Vídeo original de 8 segundos preservado.
+
+Layout conferido em desktop, 390 × 844, 320 × 568 e 740 × 390, sem rolagem horizontal. Título do desktop em 116 px na janela verificada, contato em 20 px; login compilado em 320 px com campos em 17,8 px e sem estouro. Menu móvel aberto e Contato ativado por Enter; menu fechou ao navegar. Âncoras internas conferidas, sem destino inexistente. Movimento reduzido emulado: vídeo permaneceu em 0 s durante a rolagem; emulação e viewport temporário removidos ao terminar. Sem erros no console da versão compilada durante a verificação. Testes adicionais cobrem pausa, rolagem reversa, destino mais recente durante decodificação, aba oculta, vídeo fora da tela, movimento reduzido, metadados tardios e redimensionamento.
+
 ## Vídeo do Google Flow — 15/12/2026
 
 - Vídeo fornecido pelo usuário: 1920 × 1080, H.264/yuv420p, 24 fps, 8 segundos. Cópia sem recompressão, com SHA-256 idêntico ao original.

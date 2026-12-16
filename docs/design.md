@@ -49,6 +49,12 @@ Em 15/12/2026, a seção de serviços foi removida integralmente por solicitaç�
 
 Em 15/12/2026, removidos os textos A EMPRESA, o título Abençoada Agrícolas da seção institucional e o rótulo FÉ QUE NOS MOVE, conforme solicitado. A foto foi centralizada sem coluna vazia; a frase institucional permanece.
 
+## Revisão de leitura e rolagem — 16/12/2026
+
+A abertura usa exclusivamente a rolagem para selecionar os quadros do vídeo, sem retomada automática ao parar. O percurso considera a altura real do palco fixado, inclusive em telas baixas, e mantém somente o destino mais recente enquanto o navegador decodifica um quadro. A pausa preserva o quadro; reativar sincroniza com a posição atual. O texto da abertura desaparece sem transição atrasada e seus links saem da navegação por teclado quando ocultos.
+
+Fonte de sistema preservada, base ampliada para 20 px; navegação e links em 18 px, botões principais em 20 px no desktop, contatos em 20 px e títulos maiores com peso 700. Celular mantém controles legíveis, vídeo inteiro e distribuição específica para telas baixas. Logos e mídia original preservados.
+
 ## Área privada por convite
 
 Escopo autorizado em 15/12/2026: substituir o Login provisório por entrada com e-mail e senha, recuperação, convite e biblioteca privada para arquivos, futuros relatórios e análises. Interface escura com verde e dourado vegetal, logo original, campos rotulados e resposta sem vermelho. Layout em duas colunas no desktop e uma no celular; página de arquivos com busca, categoria, lista e estado vazio. Não apresentar arquivos ou indicadores fictícios. A proteção real fica em Auth e RLS no backend exclusivo; não basta esconder a página. Configuração e limites em docs/area-privada/README.md.
