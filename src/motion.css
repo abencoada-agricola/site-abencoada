@@ -1,0 +1,248 @@
+/* Original CSS inspired by Kites Motion references; no external runtime. */
+.menu-backdrop {
+  display: none;
+}
+.login-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.button::after,
+.login-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 0, #eef4bd70, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+.button:focus-visible::after,
+.login-link:focus-visible::after {
+  opacity: 0.65;
+}
+.button:active,
+.login-link:active {
+  transition-duration: 100ms;
+}
+.auth-submit,
+.file-download {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.auth-submit[aria-busy="true"]::before,
+.auth-submit[data-state="success"]::before {
+  display: none;
+}
+.auth-submit[aria-busy="true"]::after,
+.file-download[aria-busy="true"]::after {
+  content: "";
+  position: static;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  background: none;
+  opacity: 1;
+  animation: action-spin 800ms linear infinite;
+}
+.auth-submit[data-state="success"]::after,
+.file-download[data-state="success"]::after {
+  content: "";
+  position: static;
+  width: 8px;
+  height: 14px;
+  flex: 0 0 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: none;
+  opacity: 1;
+  transform: rotate(45deg) translateY(-2px);
+}
+.auth-submit[aria-busy="true"],
+.file-download[aria-busy="true"] {
+  cursor: progress;
+}
+.private-page fieldset:disabled:has(.auth-submit[aria-busy="true"]),
+.private-page fieldset:disabled:has(.auth-submit[data-state="success"]) {
+  opacity: 1;
+}
+.private-page fieldset:disabled .auth-submit {
+  transform: none;
+}
+.private-page fieldset:disabled .auth-submit[aria-busy="true"],
+.private-page fieldset:disabled .auth-submit[data-state="success"] {
+  opacity: 1;
+}
+.file-item {
+  position: relative;
+  padding: 22px 14px;
+  border-radius: 14px;
+  transition:
+    background-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+.file-icon {
+  transition:
+    transform 200ms var(--ease-interface),
+    background-color 200ms ease-out;
+}
+.file-download {
+  min-width: 8rem;
+  flex-shrink: 0;
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+.file-item:focus-within {
+  background: #c6cf810b;
+  box-shadow: inset 3px 0 #c6cf81;
+}
+.file-download:focus-visible {
+  outline: 2px solid #e2e8b1;
+  outline-offset: 4px;
+}
+@keyframes action-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:hover::after,
+  .login-link:hover::after {
+    opacity: 0.65;
+  }
+  .file-item:hover {
+    background: #c6cf810b;
+    box-shadow: inset 3px 0 #c6cf8170;
+  }
+  .file-item:hover .file-icon {
+    transform: translateY(-2px);
+    background: #c6cf811a;
+  }
+  .file-item:hover .file-download {
+    border-color: #c6cf81;
+    background: #c6cf811a;
+  }
+}
+@media (max-width: 800px) {
+  .header nav,
+  .header nav.open {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    top: calc(100% + 12px);
+    left: 6%;
+    right: 6%;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid #d5e5bc33;
+    border-radius: 20px;
+    background: #10241af5;
+    box-shadow:
+      0 20px 50px #020b0860,
+      inset 0 1px #e2e8b11a;
+    transform-origin: top right;
+    transform: translateY(-8px) scale(0.98);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 180ms ease-out,
+      transform 220ms var(--ease-interface),
+      visibility 0s 220ms;
+  }
+  .header nav.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .header nav a {
+    border-radius: 12px;
+    padding: 12px 16px;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition:
+      opacity 150ms ease-out,
+      transform 180ms ease-out,
+      background-color 150ms;
+  }
+  .header nav.open a {
+    opacity: 1;
+    transform: none;
+    transition-delay: 35ms;
+  }
+  .header nav.open a:nth-child(2) {
+    transition-delay: 65ms;
+  }
+  .header nav a:focus-visible,
+  .header nav a:hover {
+    background: #c6cf8112;
+  }
+  .header nav a::after {
+    display: none;
+  }
+  .menu-backdrop {
+    display: block;
+    position: fixed;
+    z-index: 8;
+    inset: 88px 0 0;
+    background: #020b0859;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 180ms ease-out,
+      visibility 180ms;
+  }
+  .header.menu-open + .menu-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .file-item {
+    padding-inline: 0;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .header nav,
+  .header nav.open {
+    background: #10241a;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .file-item:focus-within {
+    outline: 1px solid #c6cf81;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header nav,
+  .header nav a,
+  .menu-backdrop,
+  .button::after,
+  .login-link::after,
+  .file-item,
+  .file-icon,
+  .file-download {
+    transition: none;
+  }
+  .header nav,
+  .header nav a,
+  .file-item:hover .file-icon {
+    transform: none;
+  }
+  .auth-submit[aria-busy="true"]::after,
+  .file-download[aria-busy="true"]::after {
+    animation: none;
+  }
+}

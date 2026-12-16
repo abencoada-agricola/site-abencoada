@@ -2,6 +2,7 @@ import "./style.css";
 import "./dark.css";
 import "./interface.css";
 import "./private.css";
+import "./motion.css";
 import {
   backend,
   authConfigured,
@@ -80,7 +81,10 @@ function displayFile(file) {
   download.setAttribute("aria-label", "Baixar " + file.title);
   download.addEventListener("click", async () => {
     download.disabled = true;
+    download.setAttribute("aria-busy", "true");
+    delete download.dataset.state;
     download.textContent = "Baixando…";
+    let started = false;
     try {
       await requireMember();
       const { data, error } = await backend.storage
@@ -97,6 +101,7 @@ function displayFile(file) {
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
       showStatus(status, "Download iniciado.", "success");
+      started = true;
     } catch (error) {
       if (error.message === "session" || error.message === "membership") {
         clearPrivateContent();
@@ -114,7 +119,12 @@ function displayFile(file) {
         );
     } finally {
       download.disabled = false;
-      download.textContent = "Baixar";
+      download.removeAttribute("aria-busy");
+      download.textContent = started ? "Iniciado" : "Baixar";
+      if (started) {
+        download.dataset.state = "success";
+        download.setAttribute("aria-label", "Baixar novamente " + file.title);
+      }
     }
   });
   item.append(icon, description, download);

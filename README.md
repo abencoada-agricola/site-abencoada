@@ -37,6 +37,7 @@ O código geométrico anterior em src/machines.js foi preservado como estudo e n
 - `arquivos.html`: biblioteca privada de arquivos; conteúdo consultado somente após validar o usuário e sua participação ativa.
 - `src/style.css`, `src/dark.css`, `src/fonts.css`: layout, visual e fontes locais.
 - `src/interface.css`: tipografia de sistema com pesos mais fortes, tamanhos ampliados e animações dos botões, com alternativa sem movimento.
+- `src/motion.css`: menu móvel com transição, reflexos dos botões e estados visuais de login e download; referências em `docs/design.md`.
 - `src/auth.js`, `src/login.js`, `src/portal.js`, `src/private.css`: acesso por convite, sessão e biblioteca de arquivos.
 - `src/landscape.js`: reprodução, pausa e sincronização da filmagem com a rolagem.
 - `src/machines.js`: estudo geométrico anterior, fora da abertura atual.

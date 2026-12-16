@@ -1,5 +1,13 @@
 # Validação
 
+## Refinamento de interação — Kites Motion, 16/12/2026
+
+Menu conferido no Chrome em 390 × 844 e 320 × 568: abertura e fechamento animados, fundo escurecido, navegação por Enter, fechamento ao tocar fora e ausência de rolagem horizontal. Abertura transfere o foco ao primeiro link; Tab alcança Contato; Escape fecha e devolve o foco ao botão. Retorno ao desktop restaura os links e remove `inert`. Maior contraste confirmado com `backdrop-filter: none`; movimento reduzido remove a transição do menu. Emulações e tamanho temporário restaurados.
+
+Prévia local descartável dos estados de login e download e de linhas de arquivo em desktop e 320 px: texto legível, botão Baixar visível e indicador animado. Com movimento reduzido, indicador sem giro e transições em 0 s. Usados somente exemplos de teste, sem documentos privados e sem alteração no Supabase. A prévia ficou apenas no `dist` local ignorado e foi removida pelo build seguinte. Downloads autenticados com conteúdo real não foram repetidos nesta revisão.
+
+Os 26 testes passaram. Três novos testes executam o envio do formulário com respostas controladas, verificando bloqueio de duplicação, recuperação após falha, limpeza da senha, espera pela permissão e confirmação somente antes de navegar após a aprovação. Não substituem um novo login no serviço real. Check, build, formatação e diff também conferidos. Rolagem do vídeo voltou de 0,636 / 5,058 s para 0,000 / 0 s; nenhum erro no console observado.
+
 ## Leitura e vídeo pela rolagem — 16/12/2026
 
 Vídeo controlado exclusivamente pela posição da página, sem reprodução automática após soltar a rolagem. Chrome desktop: progresso 0,333 selecionou 2,651 s e permaneceu nesse quadro; pausa por Enter manteve o quadro ao rolar para 0,620; reativação selecionou 4,937 s. Retorno ao início levou a 0,000 e ao primeiro quadro; final do percurso selecionou 7,958 s sem repetir o início. Vídeo original de 8 segundos preservado.

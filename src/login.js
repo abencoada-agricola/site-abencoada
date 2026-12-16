@@ -2,6 +2,7 @@ import "./style.css";
 import "./dark.css";
 import "./interface.css";
 import "./private.css";
+import "./motion.css";
 import {
   backend,
   authConfigured,
@@ -110,8 +111,11 @@ form.addEventListener("submit", async (event) => {
   pending = true;
   fields.disabled = true;
   form.setAttribute("aria-busy", "true");
+  submit.setAttribute("aria-busy", "true");
+  submit.textContent = mode === "setup" ? "Salvando…" : "Entrando…";
   showStatus(status, "Aguarde…");
   const submittedMode = mode;
+  let redirecting = false;
   try {
     if (mode === "setup") {
       await requireMember();
@@ -133,6 +137,10 @@ form.addEventListener("submit", async (event) => {
       });
       if (error) throw error;
       await requireMember();
+      redirecting = true;
+      submit.removeAttribute("aria-busy");
+      submit.dataset.state = "success";
+      submit.textContent = "Acesso confirmado";
       location.replace(localPage("arquivos.html"));
     }
   } catch (error) {
@@ -149,9 +157,14 @@ form.addEventListener("submit", async (event) => {
   } finally {
     password.value = "";
     confirmation.value = "";
-    pending = false;
-    fields.disabled = false;
-    form.removeAttribute("aria-busy");
+    if (!redirecting) {
+      pending = false;
+      fields.disabled = false;
+      form.removeAttribute("aria-busy");
+      submit.removeAttribute("aria-busy");
+      delete submit.dataset.state;
+      submit.textContent = mode === "setup" ? "Salvar senha" : "Entrar";
+    }
   }
 });
 async function initialize() {

@@ -1,25 +1,40 @@
 import "./style.css";
 import "./dark.css";
 import "./interface.css";
+import "./motion.css";
 
 const menu = document.querySelector(".menu-button");
 const nav = document.querySelector("#navigation");
-function closeMenu() {
+const mobileMenu = matchMedia("(max-width: 800px)");
+const header = document.querySelector(".header");
+function closeMenu(restoreFocus = false) {
+  const focusInside = nav.contains(document.activeElement);
   nav.classList.remove("open");
+  header.classList.remove("menu-open");
+  nav.inert = mobileMenu.matches;
   menu.setAttribute("aria-expanded", "false");
   menu.setAttribute("aria-label", "Abrir menu");
+  if (restoreFocus && focusInside) menu.focus();
 }
+closeMenu();
+mobileMenu.addEventListener("change", () => closeMenu());
 menu.addEventListener("click", () => {
   const open = menu.getAttribute("aria-expanded") !== "true";
   nav.classList.toggle("open", open);
+  header.classList.toggle("menu-open", open);
+  nav.inert = !open && mobileMenu.matches;
   menu.setAttribute("aria-expanded", String(open));
   menu.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  if (open)
+    requestAnimationFrame(() => {
+      if (nav.classList.contains("open")) nav.querySelector("a").focus();
+    });
 });
 nav
   .querySelectorAll("a")
-  .forEach((link) => link.addEventListener("click", closeMenu));
+  .forEach((link) => link.addEventListener("click", () => closeMenu()));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
+  if (event.key === "Escape") closeMenu(true);
 });
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".header")) closeMenu();
